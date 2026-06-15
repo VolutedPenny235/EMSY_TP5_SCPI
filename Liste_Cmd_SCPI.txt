@@ -1,0 +1,47 @@
+- pour voir si on communique :
+*IDN?
+
+- Oscilloscope (Activation/désactivation des cannaux) :
+CHAN1:STAT ON
+CHAN2:STAT ON
+CHAN3:STAT ON
+CHAN4:STAT ON
+
+CHAN1:STAT OFF
+CHAN2:STAT OFF
+CHAN3:STAT OFF
+CHAN4:STAT OFF
+
+- Générateur (Activer/désactiver la sortie) :
+OUTP1 ON
+OUTP1 OFF
+
+- Générateur (Signal triangle 1kHz 2Vpp) :
+SOUR1:FUNC TRI	(SIN/SQU/RAMP)
+SOUR1:FREQ 1000
+SOUR1:VOLT 2.0
+SOUR1:VOLT:OFFS 0.0
+OUTP1 ON
+
+- Oscilloscope (Trigger sur le signal et voir 2 alternances) :
+TRIG:A:SOUR CH1
+TRIG:A:TYPE EDGE
+TRIG:A:EDGE:SLOP POS
+TRIG:A:LEV1 0.0
+TIM:SCAL 0.0002	-(200µs/div)
+CHAN1:SCAL 10
+
+- Oscilloscope (Mesure tension peak-peak) :
+MEAS1:SOUR CH1
+MEAS1:MAIN PEAK
+MEAS1:RES?	//pour retourner directement la valeur mesurer dans putty
+
+
+
+
+python scpi_instruments.py
+La gestion des détails techniques — terminateurs de ligne (\n, \r\n), encodage, timeouts, buffers... tout ça est géré automatiquement.
+En résumé :
+PuTTY    → tu tapes les commandes à la main
+pyvisa   → Python les envoie automatiquement à ta place
+C'est exactement pour ça qu'on a pu faire le sweep de fréquences automatique dans le script — sans pyvisa il aurait fallu tout taper à la main dans PuTTY pour chaque fréquence. 😊
